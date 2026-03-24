@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Sports Student System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body { margin:0; font-family: Arial; background:#0f172a; color:white; }
+
+.container { max-width:600px; margin:auto; padding:20px; }
+
+h1 { text-align:center; }
+
+.video-box {
+  width:100%;
+  max-width:500px;
+  margin:20px auto;
+}
+.video-box video {
+  width:60%;
+  opacity:0.3;
+  border-radius:10px;
+}
+
+.card {
+  background:#1e293b;
+  padding:15px;
+  border-radius:10px;
+  margin-top:15px;
+}
+
+input, textarea, select {
+  width:100%;
+  padding:10px;
+  margin:5px 0;
+  border-radius:8px;
+  border:none;
+}
+
+button {
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  background:#22c55e;
+  border:none;
+  border-radius:8px;
+  font-weight:bold;
+}
+
+.photo {
+  width:100px;
+  height:100px;
+  border-radius:50%;
+  display:block;
+  margin:10px auto;
+  object-fit:cover;
+}
+
+.credit {
+  text-align:center;
+  margin-top:20px;
+  color:#ccc;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🏋️ Student Profile</h1>
+
+<!-- 🎥 Video -->
+<div class="video-box">
+  <video autoplay muted loop>
+    <source src="video.mp4" type="video/mp4">
+  </video>
+</div>
+
+<!-- 👨‍🏫 Owner -->
+<img src="owner.jpg" class="photo">
+
+<div class="card">
+<h3>Incharge: Deepak Dhakad</h3>
+<p>📞 +91 7697453416</p>
+<p>💰 ₹500 / Month</p>
+</div>
+
+<!-- 👤 Student Form -->
+<div class="card">
+
+<h3>👤 Student Profile</h3>
+
+<input type="file" id="studentPhoto" accept="image/*">
+<img id="preview" class="photo">
+
+<input type="text" id="name" placeholder="Student Name">
+
+<!-- 📅 Auto Date -->
+<input type="date" id="date">
+
+<textarea id="diet" placeholder="🍽️ Diet"></textarea>
+
+<select id="att">
+<option value="">Attendance</option>
+<option value="Present">Present</option>
+<option value="Absent">Absent</option>
+</select>
+
+<a id="waBtn" target="_blank">
+  <button onclick="sendMsg()">📤 Send WhatsApp</button>
+</a>
+
+</div>
+
+<div class="credit">
+⚡ Created by Rishabh 💪
+</div>
+
+</div>
+
+<script>
+
+// 📸 Photo preview
+document.getElementById("studentPhoto").addEventListener("change", function(e) {
+  const file = e.target.files[0];
+  if (file) {
+    document.getElementById("preview").src = URL.createObjectURL(file);
+  }
+});
+
+// 🔥 Auto today's date
+document.getElementById("date").valueAsDate = new Date();
+
+// 📤 WhatsApp
+function sendMsg() {
+
+  let name = document.getElementById("name").value;
+  let date = document.getElementById("date").value;
+  let diet = document.getElementById("diet").value;
+  let att = document.getElementById("att").value;
+
+  if (!name || !date || !diet || !att) {
+    alert("chal chal sahi se fill kar");
+    return;
+  }
+
+  let msg =
+  "🏋️ Student Entry\n\n" +
+  "👤 Name: " + name + "\n" +
+  "📅 Date: " + date + "\n" +
+  "🍽️ Diet: " + diet + "\n" +
+  "📊 Attendance: " + att;
+
+  document.getElementById("waBtn").href =
+    "https://wa.me/917697453416?text=" + encodeURIComponent(msg);
+}
+
+</script>
+
+</body>
+</html>
