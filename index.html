@@ -1,5 +1,4 @@
-<!DOCTYPE html>
-<html>
+html>
 <head>
 <meta charset="UTF-8">
 <title>Sports Student System</title>
@@ -13,13 +12,13 @@ body { margin:0; font-family: Arial; background:#0f172a; color:white; }
 h1 { text-align:center; }
 
 .video-box {
-  width:100%;
-  max-width:500px;
+  width:80%;
+  max-width:300px;
   margin:20px auto;
 }
 .video-box video {
-  width:60%;
-  opacity:0.3;
+  width:80%;
+  opacity:1.3;
   border-radius:10px;
 }
 
@@ -40,8 +39,8 @@ input, textarea, select {
 
 button {
   width:100%;
-  padding:12px;
-  margin-top:10px;
+  padding:8px;
+  margin-top:5px;
   background:#22c55e;
   border:none;
   border-radius:8px;
@@ -55,6 +54,13 @@ button {
   display:block;
   margin:10px auto;
   object-fit:cover;
+}
+
+.history-item {
+  background:#334155;
+  padding:10px;
+  margin-top:8px;
+  border-radius:8px;
 }
 
 .credit {
@@ -84,10 +90,10 @@ button {
 <div class="card">
 <h3>Incharge: Deepak Dhakad</h3>
 <p>📞 +91 7697453416</p>
-<p>💰 ₹500 / Month</p>
+<p>💰 ₹499 / Month</p>
 </div>
 
-<!-- 👤 Student Form -->
+<!-- 👤 Form -->
 <div class="card">
 
 <h3>👤 Student Profile</h3>
@@ -97,7 +103,6 @@ button {
 
 <input type="text" id="name" placeholder="Student Name">
 
-<!-- 📅 Auto Date -->
 <input type="date" id="date">
 
 <textarea id="diet" placeholder="🍽️ Diet"></textarea>
@@ -114,6 +119,12 @@ button {
 
 </div>
 
+<!-- 📜 HISTORY -->
+<div class="card">
+<h3>📜 Student History</h3>
+<div id="historyList"></div>
+</div>
+
 <div class="credit">
 ⚡ Created by Rishabh 💪
 </div>
@@ -123,17 +134,18 @@ button {
 <script>
 
 // 📸 Photo preview
-document.getElementById("studentPhoto").addEventListener("change", function(e) {
-  const file = e.target.files[0];
-  if (file) {
-    document.getElementById("preview").src = URL.createObjectURL(file);
-  }
-});
+studentPhoto.onchange = e => {
+  preview.src = URL.createObjectURL(e.target.files[0]);
+}
 
-// 🔥 Auto today's date
+// 📅 Auto Date
 document.getElementById("date").valueAsDate = new Date();
 
-// 📤 WhatsApp
+// 🔥 Load history
+let history = JSON.parse(localStorage.getItem("history")) || [];
+showHistory();
+
+// 📤 Send + Save
 function sendMsg() {
 
   let name = document.getElementById("name").value;
@@ -142,9 +154,16 @@ function sendMsg() {
   let att = document.getElementById("att").value;
 
   if (!name || !date || !diet || !att) {
-    alert("chal chal sahi se fill kar");
+    alert("Sab fill karo");
     return;
   }
+
+  let entry = { name, date, diet, att };
+
+  history.push(entry);
+  localStorage.setItem("history", JSON.stringify(history));
+
+  showHistory();
 
   let msg =
   "🏋️ Student Entry\n\n" +
@@ -155,6 +174,32 @@ function sendMsg() {
 
   document.getElementById("waBtn").href =
     "https://wa.me/917697453416?text=" + encodeURIComponent(msg);
+}
+
+// 📜 Show History
+function showHistory() {
+
+  let list = document.getElementById("historyList");
+  list.innerHTML = "";
+
+  history.forEach((item, index) => {
+    list.innerHTML += `
+      <div class="history-item">
+        👤 ${item.name}<br>
+        📅 ${item.date}<br>
+        🍽️ ${item.diet}<br>
+        📊 ${item.att}<br>
+        <button onclick="deleteEntry(${index})">❌ Delete</button>
+      </div>
+    `;
+  });
+}
+
+// ❌ Delete
+function deleteEntry(i) {
+  history.splice(i, 1);
+  localStorage.setItem("history", JSON.stringify(history));
+  showHistory();
 }
 
 </script>
